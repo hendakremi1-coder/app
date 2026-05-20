@@ -1,386 +1,446 @@
-
-<h2 class="sr-only">Comparison table of 30 one-stop shop digital platforms for government-led mega events, ranked by services covered, technology depth, scale, and Gulf relevance</h2>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Stop Shop Platforms — Mega Events Comparison</title>
 <style>
-  .tbl-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  col.c1 { width: 28px; }
-  col.c2 { width: 180px; }
-  col.c3 { width: 90px; }
-  col.c4 { width: 90px; }
-  col.c5 { width: 170px; }
-  col.c6 { width: 160px; }
-  col.c7 { width: 140px; }
-  col.c8 { width: 100px; }
-  col.c9 { width: 70px; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a18;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a18;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #5f5e5a;
+    margin-bottom: 1.5rem;
+  }
+  .summary-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .metric {
+    background: #fff;
+    border-radius: 8px;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    padding: 10px 16px;
+    min-width: 110px;
+  }
+  .metric-label { font-size: 11px; color: #5f5e5a; }
+  .metric-val { font-size: 22px; font-weight: 500; color: #1a1a18; }
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 0.5px solid rgba(0,0,0,0.2);
+    background: #fff;
+    color: #5f5e5a;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { background: #f0efe9; }
+  .filter-btn.active {
+    background: #1a1a18;
+    color: #fff;
+    border-color: #1a1a18;
+  }
+  .tbl-wrap { overflow-x: auto; border-radius: 10px; border: 0.5px solid rgba(0,0,0,0.12); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    min-width: 960px;
+  }
   th {
-    background: var(--color-background-secondary);
-    color: var(--color-text-secondary);
+    background: #f5f4f0;
+    color: #5f5e5a;
     font-weight: 500;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: .04em;
-    padding: 8px 10px;
+    padding: 10px 12px;
     text-align: left;
-    border-bottom: 0.5px solid var(--color-border-secondary);
-    position: sticky; top: 0;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+    white-space: nowrap;
   }
   td {
-    padding: 8px 10px;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    color: var(--color-text-primary);
+    padding: 10px 12px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.07);
+    color: #1a1a18;
     vertical-align: top;
-    line-height: 1.4;
+    line-height: 1.45;
   }
-  tr:hover td { background: var(--color-background-secondary); }
-  .num { color: var(--color-text-tertiary); font-size: 11px; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafaf7; }
+  .num { color: #888780; font-size: 11px; width: 28px; }
   .name { font-weight: 500; font-size: 13px; }
-  .sub { color: var(--color-text-secondary); font-size: 11px; margin-top: 2px; }
+  .sub { color: #888780; font-size: 11px; margin-top: 2px; }
   .badge {
-    display: inline-block; font-size: 10px; font-weight: 500;
-    padding: 2px 7px; border-radius: 20px; white-space: nowrap;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
   }
-  .live { background: #EAF3DE; color: #3B6D11; }
-  .upcoming { background: #FAEEDA; color: #854F0B; }
-  .legacy { background: #E6F1FB; color: #185FA5; }
-  .stars { color: #BA7517; font-size: 12px; }
+  .live    { background: #eaf3de; color: #3b6d11; }
+  .upcoming{ background: #faeeda; color: #854f0b; }
+  .legacy  { background: #e6f1fb; color: #185fa5; }
   .tag {
-    display: inline-block; font-size: 10px; padding: 1px 5px;
-    border-radius: 4px; margin: 1px 2px 1px 0;
-    background: var(--color-background-secondary);
-    color: var(--color-text-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin: 1px 2px 1px 0;
+    background: #f0efe9;
+    color: #5f5e5a;
+    border: 0.5px solid rgba(0,0,0,0.1);
   }
-  .score-bar {
-    display: flex; align-items: center; gap: 6px;
-  }
+  .score-bar { display: flex; align-items: center; gap: 6px; }
   .bar {
-    height: 6px; border-radius: 3px;
-    background: var(--color-border-tertiary); flex: 1; overflow: hidden;
+    height: 6px;
+    border-radius: 3px;
+    background: #e8e7e1;
+    flex: 1;
+    min-width: 40px;
+    overflow: hidden;
   }
-  .fill { height: 100%; border-radius: 3px; background: #1D9E75; }
-  .score-num { font-size: 11px; color: var(--color-text-secondary); min-width: 20px; }
-  .filters { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
-  .filter-btn {
-    font-size: 12px; padding: 4px 12px; border-radius: 20px;
-    border: 0.5px solid var(--color-border-secondary);
-    background: var(--color-background-primary);
-    color: var(--color-text-secondary); cursor: pointer;
+  .fill { height: 100%; border-radius: 3px; background: #1d9e75; }
+  .score-num { font-size: 11px; color: #5f5e5a; min-width: 22px; }
+  .gulf-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 2px;
   }
-  .filter-btn.active {
-    background: var(--color-background-secondary);
-    color: var(--color-text-primary);
-    border-color: var(--color-border-primary);
-  }
-  .summary-bar {
-    display: flex; gap: 16px; margin-bottom: 1.25rem; flex-wrap: wrap;
-  }
-  .metric {
-    background: var(--color-background-secondary);
-    border-radius: var(--border-radius-md);
-    padding: 10px 16px; min-width: 100px;
-  }
-  .metric-label { font-size: 11px; color: var(--color-text-secondary); }
-  .metric-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .muted { color: #888780; font-size: 12px; }
 </style>
+</head>
+<body>
 
-<div style="padding: 1rem 0 0;">
+<div style="max-width: 1200px; margin: 0 auto;">
+  <h1>One-Stop Shop Platforms — Mega Events</h1>
+  <p class="subtitle">30 government-led digital platforms ranked by services, API depth, scale, and Gulf relevance</p>
 
-<div class="summary-bar">
-  <div class="metric"><div class="metric-label">Platforms researched</div><div class="metric-val" id="total-count">30</div></div>
-  <div class="metric"><div class="metric-label">Live &amp; proven</div><div class="metric-val" id="live-count">19</div></div>
-  <div class="metric"><div class="metric-label">Upcoming / in-dev</div><div class="metric-val" id="up-count">7</div></div>
-  <div class="metric"><div class="metric-label">Gulf-relevant</div><div class="metric-val" id="gulf-count">11</div></div>
-</div>
+  <div class="summary-bar">
+    <div class="metric"><div class="metric-label">Platforms</div><div class="metric-val">30</div></div>
+    <div class="metric"><div class="metric-label">Live & proven</div><div class="metric-val" id="live-count">—</div></div>
+    <div class="metric"><div class="metric-label">Upcoming</div><div class="metric-val" id="up-count">—</div></div>
+    <div class="metric"><div class="metric-label">Gulf-relevant</div><div class="metric-val" id="gulf-count">—</div></div>
+  </div>
 
-<div class="filters">
-  <button class="filter-btn active" onclick="filter('all',this)">All (30)</button>
-  <button class="filter-btn" onclick="filter('live',this)">Live only</button>
-  <button class="filter-btn" onclick="filter('upcoming',this)">Upcoming</button>
-  <button class="filter-btn" onclick="filter('gulf',this)">Gulf-relevant</button>
-  <button class="filter-btn" onclick="filter('visa',this)">Has visa services</button>
-  <button class="filter-btn" onclick="filter('procurement',this)">Has procurement</button>
-</div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filter('all',this)">All (30)</button>
+    <button class="filter-btn" onclick="filter('live',this)">Live only</button>
+    <button class="filter-btn" onclick="filter('upcoming',this)">Upcoming</button>
+    <button class="filter-btn" onclick="filter('gulf',this)">Gulf-relevant</button>
+    <button class="filter-btn" onclick="filter('visa',this)">Has visa services</button>
+    <button class="filter-btn" onclick="filter('procurement',this)">Has procurement</button>
+  </div>
 
-<div class="tbl-wrap">
-<table>
-<colgroup>
-  <col class="c1"><col class="c2"><col class="c3"><col class="c4">
-  <col class="c5"><col class="c6"><col class="c7"><col class="c8"><col class="c9">
-</colgroup>
-<thead>
-<tr>
-  <th>#</th>
-  <th>Platform / event</th>
-  <th>Status</th>
-  <th>Origin</th>
-  <th>Services covered</th>
-  <th>Tech &amp; API depth</th>
-  <th>Scale</th>
-  <th>Gulf relevance</th>
-  <th>Score /10</th>
-</tr>
-</thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Platform / Event</th>
+          <th>Status</th>
+          <th>Origin</th>
+          <th>Services Covered</th>
+          <th>Tech & API Depth</th>
+          <th>Scale</th>
+          <th>Gulf</th>
+          <th>Score /10</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
 </div>
 
 <script>
 const data = [
   {
-    name:"Hayya Platform",sub:"FIFA World Cup Qatar 2022 → permanent",
-    status:"live",origin:"Qatar (Gov)",
+    name:"Hayya Platform", sub:"FIFA World Cup Qatar 2022 → permanent",
+    status:"live", origin:"Qatar (Gov)",
     services:["visa","accreditation","transport","ticketing","identity","event access","cross-border entry"],
-    tech:"Unified national digital ID; NFC passport reading; OCR; AI image verification; e-Gate integration at airport; HACS accreditation sub-system; Hayya Move logistics module; group visa service",
-    scale:"1M+ users during World Cup; now permanent visa portal for all Qatar visitors; integrated into 6 government sub-systems",
-    gulf:5,score:10,tags:["visa","accreditation","procurement","gulf","logistics"]
+    tech:"Unified national digital ID; NFC passport reading; OCR; AI image verification; e-Gate airport integration; HACS accreditation sub-system; Hayya Move logistics; group visa service",
+    scale:"1M+ users during World Cup; now permanent visa portal for all Qatar visitors; 6 government sub-systems integrated",
+    gulf:5, score:10, tags:["visa","accreditation","procurement","gulf","logistics"]
   },
   {
-    name:"Absher (Saudi Arabia)",sub:"Ministry of Interior — 460+ e-gov services",
-    status:"live",origin:"Saudi Arabia (Gov)",
+    name:"Absher (Saudi Arabia)", sub:"Ministry of Interior — 460+ e-gov services",
+    status:"live", origin:"Saudi Arabia (Gov)",
     services:["visa","identity","residency","licensing","passports","labour","traffic fines"],
-    tech:"REST API integration with Yaqeen national ID; Nafath biometric SSO; real-time validation; private-sector API access for fintech/healthcare",
-    scale:"25M+ registered users; 28M+ digital IDs issued; 7.7M transactions in July 2024 alone; ranked 6th globally in UN e-Gov Index",
-    gulf:5,score:9.5,tags:["visa","identity","gulf","api"]
+    tech:"REST API with Yaqeen national ID; Nafath biometric SSO; real-time validation; private-sector API access for fintech/healthcare",
+    scale:"25M+ registered users; 28M+ digital IDs issued; 7.7M transactions in July 2024; ranked 6th globally in UN e-Gov Index",
+    gulf:5, score:9.5, tags:["visa","identity","gulf","api"]
   },
   {
-    name:"Expo 2020 Dubai App",sub:"Official visitor + business app — Accenture / Etisalat Digital",
-    status:"legacy",origin:"UAE (Gov + Private)",
+    name:"Expo 2020 Dubai App", sub:"Official visitor + business app — Accenture / Etisalat Digital",
+    status:"legacy", origin:"UAE (Gov + Private)",
     services:["ticketing","dining","smart queue","navigation","B2B/B2G networking","visitor services","digital passport"],
-    tech:"AI-powered B2B matchmaking; GPS interactive map; smart queue reservation API; chatbot; integrated with Etisalat 5G network; Accenture-built platform",
-    scale:"182-day event; 24M visitors; two apps (consumer + B2B); 200+ dining integrations; event twice the size of Monaco",
-    gulf:5,score:9.5,tags:["accreditation","gulf","api","ticketing"]
+    tech:"AI-powered B2B matchmaking; GPS interactive map; smart queue reservation API; chatbot; integrated with Etisalat 5G; Accenture-built platform",
+    scale:"182-day event; 24M visitors; two apps (consumer + B2B); 200+ dining integrations",
+    gulf:5, score:9.5, tags:["accreditation","gulf","api","ticketing"]
   },
   {
-    name:"Singpass / MyInfo",sub:"Singapore national digital identity ecosystem",
-    status:"live",origin:"Singapore (Gov)",
+    name:"Singpass / MyInfo", sub:"Singapore national digital identity ecosystem",
+    status:"live", origin:"Singapore (Gov)",
     services:["identity","authentication","form pre-fill","financial data","e-signature","document verification","business onboarding"],
-    tech:"APEX API gateway (45+ agencies, 2,000+ APIs); OIDC/OAuth2; biometric face verify; SGFinDex financial data API; Corppass for businesses; 97% population adoption",
-    scale:"5M users; 41M transactions/month; 2,700+ integrated services (gov + private); 14 API types available to businesses",
-    gulf:3,score:9.5,tags:["api","identity","visa"]
+    tech:"APEX API gateway (45+ agencies, 2,000+ APIs); OIDC/OAuth2; biometric face verify; SGFinDex financial data API; Corppass for businesses",
+    scale:"5M users; 41M transactions/month; 2,700+ integrated services; 97% population adoption",
+    gulf:3, score:9.5, tags:["api","identity","visa"]
   },
   {
-    name:"Wiz-Team Event-Works",sub:"Official CWG / Olympics games management system",
-    status:"live",origin:"Switzerland (Private)",
+    name:"Wiz-Team Event-Works", sub:"Official CWG / Olympics games management system",
+    status:"live", origin:"Switzerland (Private)",
     services:["accreditation","access control","athlete entries","accommodation","transport","workforce","guest management"],
-    tech:"Web-based modular platform; real-time access control scanning; mobile companion app (EWToGo); TPT Hub transport integration; biometric self-check-in kiosks; GDPR-compliant cloud",
-    scale:"Every Olympics since Athens 2004; Birmingham CWG 2022: 90K+ accreditations, 1M+ entry scans, 82 nations; Special Olympics 2023: 84K rooms allocated",
-    gulf:4,score:9,tags:["accreditation","logistics","procurement","gulf"]
+    tech:"Web-based modular platform; real-time access control scanning; mobile app (EWToGo); TPT Hub transport integration; biometric self-check-in kiosks; GDPR-compliant cloud",
+    scale:"Every Olympics since Athens 2004; Birmingham CWG 2022: 90K+ accreditations, 1M+ entry scans; Special Olympics 2023: 84K rooms allocated",
+    gulf:4, score:9, tags:["accreditation","logistics","procurement","gulf"]
   },
   {
-    name:"Paris 2024 S.E.A.T.",sub:"Stakeholder Experience &amp; Access Tool — IOC/Paris 2024",
-    status:"legacy",origin:"France (Gov + IOC)",
+    name:"Paris 2024 S.E.A.T.", sub:"Stakeholder Experience & Access Tool — IOC/Paris 2024",
+    status:"legacy", origin:"France (Gov + IOC)",
     services:["accreditation","stakeholder services","venue access","visa facilitation","training booking"],
-    tech:"MuleSoft API middleware connecting accreditation DB (Atos) with service booking systems; Salesforce CRM for 8M fan comms; real-time athlete credential verification",
-    scale:"18M app downloads; 160M website visits; 25.2M emails sent; integrated visa facilitation (France-Visas linkage); 450K customer service requests handled",
-    gulf:2,score:9,tags:["accreditation","visa","api"]
+    tech:"MuleSoft API middleware connecting accreditation DB (Atos) with service booking; Salesforce CRM for 8M fan comms; real-time athlete credential verification",
+    scale:"18M app downloads; 160M website visits; 25.2M emails sent; integrated visa facilitation with France-Visas",
+    gulf:2, score:9, tags:["accreditation","visa","api"]
   },
   {
-    name:"Tawakkalna (Saudi Arabia)",sub:"COVID-era → integrated services super-app",
-    status:"live",origin:"Saudi Arabia (Gov / SDAIA)",
+    name:"Tawakkalna (Saudi Arabia)", sub:"COVID-era → integrated services super-app",
+    status:"live", origin:"Saudi Arabia (Gov / SDAIA)",
     services:["health","permits","identity verification","payments","event access","vaccination records","government notifications"],
     tech:"Integrated with Absher, Etimad, Sehhaty, Muqeem; real-time e-notifications; AI-based identity; API links to 6,000+ gov and private services",
-    scale:"Mandatory during COVID; tens of millions of users; evolved into one of KSA's primary citizen super-apps",
-    gulf:5,score:9,tags:["visa","identity","gulf","api"]
+    scale:"Tens of millions of users; mandatory during COVID; evolved into KSA's primary citizen super-app",
+    gulf:5, score:9, tags:["visa","identity","gulf","api"]
   },
   {
-    name:"Expo 2025 Osaka Visitor App",sub:"Official EXPO 2025 Osaka — Japan Association",
-    status:"live",origin:"Japan (Gov)",
+    name:"Expo 2025 Osaka Visitor App", sub:"Official EXPO 2025 Osaka — Japan Association",
+    status:"live", origin:"Japan (Gov)",
     services:["ticketing","pavilion reservations","venue map","event info","mobile payments","dining"],
     tech:"Mobile-first; NFC ticket; time-slot reservation system; multilingual; real-time capacity updates; linked to Chuo subway line transport",
-    scale:"28M visitors target; 150 national pavilions; 84% visitor satisfaction; 1,500+ forums and workshops",
-    gulf:2,score:8.5,tags:["ticketing","logistics"]
+    scale:"28M visitors; 150 national pavilions; 84% visitor satisfaction; 1,500+ forums and workshops",
+    gulf:2, score:8.5, tags:["ticketing","logistics"]
   },
   {
-    name:"Mozuyan Mall (Expo 2025)",sub:"Osaka Prefectural Government procurement platform",
-    status:"live",origin:"Japan (Gov)",
+    name:"Mozuyan Mall (Expo 2025)", sub:"Osaka Prefectural Government procurement platform",
+    status:"live", origin:"Japan (Gov)",
     services:["procurement","supplier matching","RFQ management","B2B connections","SME onboarding"],
-    tech:"Online matchmaking platform; buyer/supplier registration portal; RFQ and proposal tools; professional call-centre matching support; international buyer access",
-    scale:"Osaka-wide SME network; international buyers from 150+ countries invited; linked to EXPO 2025 supply chain",
-    gulf:3,score:8.5,tags:["procurement","api"]
+    tech:"Online matchmaking platform; buyer/supplier registration portal; RFQ and proposal tools; professional call-centre matching; international buyer access",
+    scale:"Osaka-wide SME network; international buyers from 150+ countries; linked to EXPO 2025 supply chain",
+    gulf:3, score:8.5, tags:["procurement","api"]
   },
   {
-    name:"Etimad (Saudi Arabia)",sub:"Gov procurement &amp; financial transactions platform",
-    status:"live",origin:"Saudi Arabia (Gov)",
+    name:"Etimad (Saudi Arabia)", sub:"Gov procurement & financial transactions platform",
+    status:"live", origin:"Saudi Arabia (Gov)",
     services:["government tenders","procurement","financial services","contract management","supplier registration"],
     tech:"Integrated with Absher, ZATCA (tax), National Address System; e-invoicing; digital audit trail; ministerial linkage",
-    scale:"Used across all Saudi government ministries; handles billions in government procurement; NEOM and major project contracts routed through it",
-    gulf:5,score:8.5,tags:["procurement","gulf","api"]
+    scale:"Used across all Saudi government ministries; handles billions in government procurement; NEOM project contracts routed through it",
+    gulf:5, score:8.5, tags:["procurement","gulf","api"]
   },
   {
-    name:"Expo 2020 Business App",sub:"B2B/B2G/G2G networking — Expo 2020 Dubai",
-    status:"legacy",origin:"UAE (Gov + Private)",
-    services:["B2B networking","government-to-government meetings","business matchmaking","procurement connections","profile management"],
-    tech:"AI-powered profile matching algorithm; available web + iOS + Android; filters by sector, expertise, geography; integrated with main Expo 2020 ecosystem",
-    scale:"Millions of business visitors targeted; G2G interactions between 190+ participating nations; premium paid tier for enhanced access",
-    gulf:5,score:8.5,tags:["procurement","gulf"]
+    name:"Expo 2020 Business App", sub:"B2B/B2G/G2G networking — Expo 2020 Dubai",
+    status:"legacy", origin:"UAE (Gov + Private)",
+    services:["B2B networking","G2G meetings","business matchmaking","procurement connections","profile management"],
+    tech:"AI-powered profile matching; available web + iOS + Android; filters by sector, expertise, geography; integrated with main Expo 2020 ecosystem",
+    scale:"Millions of business visitors targeted; G2G interactions between 190+ nations; premium paid tier",
+    gulf:5, score:8.5, tags:["procurement","gulf"]
   },
   {
-    name:"Tokyo 2020 ICON/OCHA System",sub:"Infection Control &amp; Online Health + Accreditation — TOCOG",
-    status:"legacy",origin:"Japan (Gov + IOC)",
+    name:"Tokyo 2020 ICON/OCHA System", sub:"Infection Control & Online Health + Accreditation — TOCOG",
+    status:"legacy", origin:"Japan (Gov + IOC)",
     services:["accreditation","health monitoring","COVID testing results","daily health reporting","access control"],
     tech:"Linked health-reporting app + contact tracing (COCOA) + accreditation management; mandatory for all 11,000+ accredited stakeholders; CLO-managed reporting",
-    scale:"11,000+ accredited individuals; 206 NOCs/NPCs managed; 33 sports; face-recognition at security checkpoints across all venues",
-    gulf:2,score:8,tags:["accreditation","identity"]
+    scale:"11,000+ accredited individuals; 206 NOCs/NPCs; 33 sports; face-recognition at security checkpoints",
+    gulf:2, score:8, tags:["accreditation","identity"]
   },
   {
-    name:"VFS Global Expo/Event Platform",sub:"Visa outsourcing + ticketing — used at Expo 2020 Dubai",
-    status:"live",origin:"UAE / Global (Private)",
+    name:"VFS Global Expo/Event Platform", sub:"Visa outsourcing + ticketing — used at Expo 2020 Dubai",
+    status:"live", origin:"UAE / Global (Private)",
     services:["visa applications","e-visa processing","ticket sales","package tours","premium lounge","multi-country deployment"],
     tech:"Integrated with UAE government visa system since 2003; e-visa API for Emirates Airways (180+ countries); mobile app; 15-country operational network",
-    scale:"Official ticket reseller for Expo 2020; visa services in GCC, India, China, Russia, UK, Germany; 180+ countries served via digital platform",
-    gulf:5,score:8,tags:["visa","ticketing","gulf"]
+    scale:"Official ticket reseller for Expo 2020; visa services in GCC, India, China, Russia, UK, Germany; 180+ countries served",
+    gulf:5, score:8, tags:["visa","ticketing","gulf"]
   },
   {
-    name:"EventsAIR (Birmingham CWG)",sub:"Accommodation management — Birmingham 2022",
-    status:"live",origin:"Australia (Private)",
+    name:"EventsAIR (Birmingham CWG)", sub:"Accommodation management — Birmingham 2022",
+    status:"live", origin:"Australia (Private)",
     services:["accommodation booking","transport booking","delegate management","web portals","Games Family services"],
     tech:"Cloud-based event management; secure web portals for booking; integration with CWG accreditation system; transport link management",
     scale:"CWG Birmingham 2022: 4,500 athletes from 72 nations; 80,000+ accredited individuals; 25+ venues",
-    gulf:3,score:8,tags:["logistics","accreditation"]
+    gulf:3, score:8, tags:["logistics","accreditation"]
   },
   {
-    name:"Nafath (Saudi Arabia)",sub:"National biometric SSO — NIC / Digital Gov Authority",
-    status:"live",origin:"Saudi Arabia (Gov)",
+    name:"Nafath (Saudi Arabia)", sub:"National biometric SSO — NIC / Digital Gov Authority",
+    status:"live", origin:"Saudi Arabia (Gov)",
     services:["biometric authentication","SSO across gov platforms","digital identity verification","financial transaction auth"],
     tech:"Biometric face-verification; links Absher, Etimad, Tawakkalna, Muqeem; QR-based identity; NFC-enabled; integrated with 6,000+ gov and private services",
-    scale:"Covers virtually entire adult Saudi population; mandatory authentication layer for sensitive gov transactions; 94% of adults now have digital wallets",
-    gulf:5,score:8,tags:["identity","visa","gulf","api"]
+    scale:"Covers virtually entire adult Saudi population; mandatory for sensitive gov transactions; 94% of adults have digital wallets",
+    gulf:5, score:8, tags:["identity","visa","gulf","api"]
   },
   {
-    name:"FASAH (Saudi Customs)",sub:"Single window customs clearance — Saudi Zakat, Tax &amp; Customs Authority",
-    status:"live",origin:"Saudi Arabia (Gov)",
+    name:"FASAH (Saudi Customs)", sub:"Single window customs clearance — ZATCA",
+    status:"live", origin:"Saudi Arabia (Gov)",
     services:["customs clearance","import/export permits","logistics tracking","regulatory compliance","e-invoicing"],
     tech:"ZATCA API integration; real-time invoice validation (FATOORAH); cryptographic stamps; UUID tracking; connected to Saudi National Address System",
-    scale:"Mandatory for 80%+ of Saudi businesses (e-invoicing Phase 2 2025); handles all cross-border trade for KSA including mega-project imports",
-    gulf:5,score:8,tags:["logistics","procurement","gulf","api"]
+    scale:"Mandatory for 80%+ of Saudi businesses; handles all cross-border trade for KSA including mega-project imports",
+    gulf:5, score:8, tags:["logistics","procurement","gulf","api"]
   },
   {
-    name:"Paris 2024 Transport Public App",sub:"Île-de-France Mobilités — Olympic transport integration",
-    status:"legacy",origin:"France (Gov)",
+    name:"Paris 2024 Transport Public App", sub:"Île-de-France Mobilités — Olympic transport integration",
+    status:"legacy", origin:"France (Gov)",
     services:["route planning","transport ticketing","real-time traffic info","Olympic venue access","multi-modal journeys"],
     tech:"Government agency-built; integrated with Paris public transport APIs; real-time data feed; linked to Olympic venue entry system",
-    scale:"Served millions of Olympic spectators; 18M total app downloads across Paris 2024 suite; 14 Olympic venue connections",
-    gulf:2,score:7.5,tags:["logistics","ticketing"]
+    scale:"Millions of Olympic spectators served; 18M total app downloads across Paris 2024 suite; 14 Olympic venue connections",
+    gulf:2, score:7.5, tags:["logistics","ticketing"]
   },
   {
-    name:"imc B-Bright LMS (Birmingham CWG)",sub:"Workforce training platform — 80,000 staff/volunteers",
-    status:"live",origin:"Germany (Private)",
-    services:["workforce training","volunteer management","onboarding","compliance certification","multi-tenancy for future Games"],
-    tech:"Multitenancy LMS; integrated with Rosterfy workforce management system; blended learning (online + in-person); designed for reuse across future Games host cities",
-    scale:"80,000+ staff and volunteers trained; 4-hour face-to-face + e-learning format; system reusable for future Commonwealth Games cities",
-    gulf:3,score:7.5,tags:["procurement","logistics"]
+    name:"imc B-Bright LMS (Birmingham CWG)", sub:"Workforce training platform — 80,000 staff/volunteers",
+    status:"live", origin:"Germany (Private)",
+    services:["workforce training","volunteer management","onboarding","compliance certification"],
+    tech:"Multitenancy LMS; integrated with Rosterfy workforce management; blended learning; designed for reuse across future Games host cities",
+    scale:"80,000+ staff and volunteers trained; system reusable for future Commonwealth Games cities",
+    gulf:3, score:7.5, tags:["procurement","logistics"]
   },
   {
-    name:"APEC Business Travel Card (VABTC)",sub:"Virtual multi-economy fast-track business travel",
-    status:"live",origin:"APEC / 19 economies",
+    name:"APEC Business Travel Card (VABTC)", sub:"Virtual multi-economy fast-track business travel",
+    status:"live", origin:"APEC / 19 economies",
     services:["visa-free entry (21 APEC economies)","fast-track immigration","border pre-clearance","digital ID for business travel"],
-    tech:"Virtual card (mobile app) replacing physical card; NFC/digital presentation; pre-clearance database linked to 21 national immigration systems",
+    tech:"Virtual card (mobile app); NFC/digital presentation; pre-clearance database linked to 21 national immigration systems",
     scale:"All 21 APEC economies participating; 19 accepting virtual card since 2023; covers frequent business travellers across Asia-Pacific",
-    gulf:2,score:7.5,tags:["visa","identity"]
+    gulf:2, score:7.5, tags:["visa","identity"]
   },
   {
-    name:"UNFCCC COP30 Participant Portal",sub:"Accreditation + transport — Brazil 2025",
-    status:"legacy",origin:"Brazil / UN",
+    name:"UNFCCC COP30 Participant Portal", sub:"Accreditation + transport — Brazil 2025",
+    status:"legacy", origin:"Brazil / UN",
     services:["accreditation","special visa","transport passes","accommodation guidance","24/7 bus pass","badge management"],
-    tech:"UNFCCC badge-linked transport access; dedicated digital transport app (routes + shuttle stops); integrated with government of Brazil mobility system; 15 dedicated bus lines",
-    scale:"40,000+ accredited participants; 15 bus lines 24/7 for 21 days; integrated visa system for special COP30 visa",
-    gulf:1,score:7.5,tags:["accreditation","visa","logistics"]
+    tech:"UNFCCC badge-linked transport access; dedicated digital transport app; integrated with government of Brazil mobility system; 15 dedicated bus lines",
+    scale:"40,000+ accredited participants; 15 bus lines 24/7 for 21 days; special COP30 visa system integrated",
+    gulf:1, score:7.5, tags:["accreditation","visa","logistics"]
   },
   {
-    name:"Riyadh Season / MDLBEAST App",sub:"Saudi entertainment mega-event participant platform",
-    status:"live",origin:"Saudi Arabia (Gov / GEA)",
+    name:"Riyadh Season / MDLBEAST App", sub:"Saudi entertainment mega-event participant platform",
+    status:"live", origin:"Saudi Arabia (Gov / GEA)",
     services:["ticketing","artist/vendor accreditation","logistics","accommodation","transport","audience management"],
     tech:"Wiz-Team Event-Works deployed; TPT Hub vehicle/parking permits; English + Arabic bilingual; integrated with Saudi government identity APIs",
-    scale:"Noor Riyadh: 6,000+ accredited participants; multiple annual events; GEA manages 5,000+ events/year across Kingdom",
-    gulf:5,score:7.5,tags:["accreditation","logistics","gulf","ticketing"]
+    scale:"Noor Riyadh: 6,000+ accredited participants; GEA manages 5,000+ events/year across Kingdom",
+    gulf:5, score:7.5, tags:["accreditation","logistics","gulf","ticketing"]
   },
   {
-    name:"Special Olympics World Games 2023 AMS",sub:"Accommodation management — Wiz-Team / Berlin",
-    status:"legacy",origin:"Germany (Gov + IOC)",
+    name:"Special Olympics World Games 2023 AMS", sub:"Accommodation management — Wiz-Team / Berlin",
+    status:"legacy", origin:"Germany (Gov + IOC)",
     services:["accommodation allocation","arrivals/departures scheduling","delegation management","transport coordination"],
     tech:"Wiz-Team Event-Works; GDPR-compliant cloud; secure portal for national delegations; real-time room allocation engine",
     scale:"15,000+ participants; 84,000+ rooms allocated; arrivals/departures managed for 190+ delegations",
-    gulf:1,score:7,tags:["logistics","accreditation"]
+    gulf:1, score:7, tags:["logistics","accreditation"]
   },
   {
-    name:"FIFA 2026 World Cup Digital Platform",sub:"US/Canada/Mexico — in development",
-    status:"upcoming",origin:"USA / FIFA (Gov + Private)",
+    name:"FIFA 2026 World Cup Digital Platform", sub:"US/Canada/Mexico — in development",
+    status:"upcoming", origin:"USA / FIFA (Gov + Private)",
     services:["fan ID","accreditation","ticketing","transport","venue access","multi-country visa coordination"],
     tech:"Expected to build on Qatar Hayya model; 3-country coordination required; Wiz-Team likely involved; 48 teams, 16 cities, 3 countries",
     scale:"Expected 1.5M+ visitors; 48 teams; 16 host cities across 3 countries; most complex World Cup logistics ever staged",
-    gulf:2,score:7,tags:["visa","accreditation","ticketing","logistics"]
+    gulf:2, score:7, tags:["visa","accreditation","ticketing","logistics"]
   },
   {
-    name:"LA 2028 Olympics Digital Ecosystem",sub:"Official Games platform — Alibaba (IOC Partner)",
-    status:"upcoming",origin:"USA / IOC",
+    name:"LA 2028 Olympics Digital Ecosystem", sub:"Official Games platform — Alibaba (IOC Partner)",
+    status:"upcoming", origin:"USA / IOC",
     services:["accreditation","fan engagement","athlete services","broadcast integration","e-commerce"],
     tech:"Alibaba cloud backbone (IOC TOP Partner); AECOM venue infrastructure; On Location (Wiz-Team) for hospitality; Samsung/Visa digital payments",
     scale:"300+ athletes from 200+ NOCs; global broadcast; Alibaba's Olympic cloud handles broadcasting, data, e-commerce",
-    gulf:2,score:7,tags:["accreditation","logistics"]
+    gulf:2, score:7, tags:["accreditation","logistics"]
   },
   {
-    name:"Milan-Cortina 2026 Winter Olympics Platform",sub:"Upcoming — Italy",
-    status:"upcoming",origin:"Italy (Gov + IOC)",
+    name:"Milan-Cortina 2026 Winter Olympics Platform", sub:"Upcoming — Italy",
+    status:"upcoming", origin:"Italy (Gov + IOC)",
     services:["accreditation","transport","athlete services","media services","venue access"],
     tech:"IOC digital framework; Wiz-Team expected for games management; Alibaba cloud; multi-city coordination across 3 venue clusters",
-    scale:"3 main venue clusters (Milan, Cortina, Valtellina); estimated 600K visitors; 91 events across 15 disciplines",
-    gulf:1,score:6.5,tags:["accreditation","logistics"]
+    scale:"3 main venue clusters; estimated 600K visitors; 91 events across 15 disciplines",
+    gulf:1, score:6.5, tags:["accreditation","logistics"]
   },
   {
-    name:"Doha Expo 2030 One-Stop Platform",sub:"Announced — Qatar (in planning)",
-    status:"upcoming",origin:"Qatar (Gov)",
+    name:"Doha Expo 2030 One-Stop Platform", sub:"Announced — Qatar (in planning)",
+    status:"upcoming", origin:"Qatar (Gov)",
     services:["visa","accreditation","pavilion procurement","customs","logistics","participant onboarding"],
-    tech:"Planned as evolution of Hayya ecosystem; will integrate HACS accreditation, Hayya Move, and government ministries APIs; leveraging 2022 World Cup infrastructure",
+    tech:"Planned as evolution of Hayya ecosystem; will integrate HACS accreditation, Hayya Move, and government ministries APIs",
     scale:"Expected 10M+ visitors; building on Hayya 1M+ user base; 190+ national pavilions anticipated",
-    gulf:5,score:6.5,tags:["visa","accreditation","procurement","logistics","gulf"]
+    gulf:5, score:6.5, tags:["visa","accreditation","procurement","logistics","gulf"]
   },
   {
-    name:"Expo 2030 Riyadh Platform (MODON/STC)",sub:"Target platform — Saudi Arabia (in planning)",
-    status:"upcoming",origin:"Saudi Arabia (Gov / STC)",
+    name:"Expo 2030 Riyadh Platform (MODON/STC)", sub:"Target platform — Saudi Arabia (in planning)",
+    status:"upcoming", origin:"Saudi Arabia (Gov / STC)",
     services:["visa","accreditation","pavilion procurement","customs","logistics","regulatory compliance","multi-ministry integration"],
     tech:"STC 5G backbone candidate; integration with Absher, FASAH, Etimad, Nafath, ZATCA; API ecosystem across 30+ government entities",
-    scale:"Target: 40M+ visits over 6 months; 250 participating countries; hardest deadline: October 2030",
-    gulf:5,score:6.5,tags:["visa","accreditation","procurement","logistics","gulf","api"]
+    scale:"Target: 40M+ visits over 6 months; 250 participating countries; hard deadline October 2030",
+    gulf:5, score:6.5, tags:["visa","accreditation","procurement","logistics","gulf","api"]
   },
   {
-    name:"AFC Asian Cup Qatar 2027 Platform",sub:"Digital services platform — in early development",
-    status:"upcoming",origin:"Qatar (Gov / AFC)",
+    name:"AFC Asian Cup Qatar 2027 Platform", sub:"Digital services platform — in early development",
+    status:"upcoming", origin:"Qatar (Gov / AFC)",
     services:["accreditation","fan ID","visa","transport","ticketing"],
     tech:"Planned as Hayya v3; Wiz-Team (AFC partner) expected for accreditation; builds on Qatar's 2022 and Doha 2024 infrastructure",
-    scale:"24 teams; 8+ stadiums; est. 1M+ fans; Qatar targeting 6M tourists by end of 2026 (Hayya visa extension already in place)",
-    gulf:5,score:6.5,tags:["visa","accreditation","ticketing","gulf"]
+    scale:"24 teams; 8+ stadiums; est. 1M+ fans; Qatar targeting 6M tourists by end of 2026",
+    gulf:5, score:6.5, tags:["visa","accreditation","ticketing","gulf"]
   },
   {
-    name:"G20 Brazil 2024 Accreditation System",sub:"Rio de Janeiro — credentials + media access",
-    status:"legacy",origin:"Brazil (Gov)",
+    name:"G20 Brazil 2024 Accreditation System", sub:"Rio de Janeiro — credentials + media access",
+    status:"legacy", origin:"Brazil (Gov)",
     services:["media accreditation","delegate credentials","security clearance","venue access","transport coordination"],
-    tech:"Formal government diplomatic credential system; multi-agency clearance (foreign affairs, federal police, intelligence); linked to visa system for non-Brazilian participants",
+    tech:"Formal government diplomatic credential system; multi-agency clearance; linked to visa system for non-Brazilian participants",
     scale:"Leaders from 21 economies + 50+ invited organisations; 20,000+ accredited participants; 3 main summit cities",
-    gulf:1,score:6,tags:["accreditation","visa"]
+    gulf:1, score:6, tags:["accreditation","visa"]
   },
   {
-    name:"Olympic ACMS (Accreditation &amp; Client Mgmt System)",sub:"IOC proprietary — used at every Games",
-    status:"live",origin:"IOC / Switzerland",
+    name:"Olympic ACMS", sub:"IOC Accreditation & Client Mgmt System — used at every Games",
+    status:"live", origin:"IOC / Switzerland",
     services:["accreditation","quota management","guest pass","venue access zones","NOC/NPC delegation management"],
-    tech:"IOC proprietary system; integrated with host country visa systems (France-Visas for Paris); NOC self-service portal; multi-zone access matrix",
+    tech:"IOC proprietary system; integrated with host country visa systems; NOC self-service portal; multi-zone access matrix",
     scale:"Used at every Olympic and Paralympic Games; Paris 2024: 10,500 athletes, 206 NOCs; Tokyo 2020: 11,000+ accredited stakeholders",
-    gulf:2,score:6,tags:["accreditation","visa","identity"]
+    gulf:2, score:6, tags:["accreditation","visa","identity"]
   },
   {
-    name:"COP29 Azerbaijan Participant Portal",sub:"Baku 2024 — UNFCCC credential + transport",
-    status:"legacy",origin:"Azerbaijan (Gov / UN)",
+    name:"COP29 Azerbaijan Participant Portal", sub:"Baku 2024 — UNFCCC credential + transport",
+    status:"legacy", origin:"Azerbaijan (Gov / UN)",
     services:["accreditation","transport","accommodation guidance","badge management","zone access"],
-    tech:"UNFCCC standard accreditation system; integrated with Azerbaijan government transport; limited API exposure; manual heavy process",
+    tech:"UNFCCC standard accreditation system; integrated with Azerbaijan government transport; manual-heavy process",
     scale:"70,000+ participants registered; Baku Olympic Stadium as main venue; 197 countries represented",
-    gulf:1,score:5.5,tags:["accreditation","logistics"]
+    gulf:1, score:5.5, tags:["accreditation","logistics"]
   }
 ];
 
-function renderStars(n) {
-  const full = Math.round(n);
-  return '★'.repeat(full) + '☆'.repeat(5-full);
+function getStatusBadge(s) {
+  if(s==='live') return '<span class="badge live">Live</span>';
+  if(s==='upcoming') return '<span class="badge upcoming">Upcoming</span>';
+  return '<span class="badge legacy">Legacy</span>';
+}
+
+function gulfDots(n) {
+  let html = '';
+  for(let i=0;i<5;i++){
+    const col = i<n ? '#1d9e75' : '#d3d1c7';
+    html += `<span class="gulf-dot" style="background:${col}"></span>`;
+  }
+  return html;
 }
 
 function renderBar(score) {
@@ -389,56 +449,46 @@ function renderBar(score) {
 }
 
 function renderServices(arr) {
-  return arr.map(s => `<span class="tag">${s}</span>`).join('');
-}
-
-function gulfDots(n) {
-  const c = ['#D3D1C7','#D3D1C7','#D3D1C7','#D3D1C7','#D3D1C7'];
-  for(let i=0;i<n;i++) c[i]='#1D9E75';
-  return c.map(col=>`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${col};margin-right:2px;"></span>`).join('');
-}
-
-function getStatusBadge(s) {
-  if(s==='live') return '<span class="badge live">Live</span>';
-  if(s==='upcoming') return '<span class="badge upcoming">Upcoming</span>';
-  return '<span class="badge legacy">Legacy</span>';
+  return arr.map(s=>`<span class="tag">${s}</span>`).join('');
 }
 
 function renderRows(rows) {
   return rows.map((d,i) => `
-    <tr data-tags="${d.tags.join(',')}" data-status="${d.status}" data-gulf="${d.gulf}">
+    <tr>
       <td class="num">${i+1}</td>
-      <td>
+      <td style="min-width:180px">
         <div class="name">${d.name}</div>
         <div class="sub">${d.sub}</div>
       </td>
-      <td>${getStatusBadge(d.status)}</td>
-      <td style="color:var(--color-text-secondary);font-size:12px;">${d.origin}</td>
-      <td>${renderServices(d.services)}</td>
-      <td style="font-size:12px;color:var(--color-text-secondary);">${d.tech}</td>
-      <td style="font-size:12px;color:var(--color-text-secondary);">${d.scale}</td>
-      <td>${gulfDots(d.gulf)}</td>
-      <td>${renderBar(d.score)}</td>
+      <td style="white-space:nowrap">${getStatusBadge(d.status)}</td>
+      <td class="muted" style="white-space:nowrap">${d.origin}</td>
+      <td style="min-width:160px">${renderServices(d.services)}</td>
+      <td class="muted" style="min-width:180px">${d.tech}</td>
+      <td class="muted" style="min-width:160px">${d.scale}</td>
+      <td style="white-space:nowrap">${gulfDots(d.gulf)}</td>
+      <td style="min-width:80px">${renderBar(d.score)}</td>
     </tr>
   `).join('');
 }
 
 function filter(type, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  let filtered;
-  if(type==='all') filtered = data;
-  else if(type==='live') filtered = data.filter(d=>d.status==='live');
-  else if(type==='upcoming') filtered = data.filter(d=>d.status==='upcoming');
-  else if(type==='gulf') filtered = data.filter(d=>d.gulf>=4);
-  else if(type==='visa') filtered = data.filter(d=>d.tags.includes('visa'));
-  else if(type==='procurement') filtered = data.filter(d=>d.tags.includes('procurement'));
-  else filtered = data;
-  document.getElementById('tbody').innerHTML = renderRows(filtered);
+  let f;
+  if(type==='all') f=data;
+  else if(type==='live') f=data.filter(d=>d.status==='live');
+  else if(type==='upcoming') f=data.filter(d=>d.status==='upcoming');
+  else if(type==='gulf') f=data.filter(d=>d.gulf>=4);
+  else if(type==='visa') f=data.filter(d=>d.tags.includes('visa'));
+  else if(type==='procurement') f=data.filter(d=>d.tags.includes('procurement'));
+  else f=data;
+  document.getElementById('tbody').innerHTML = renderRows(f);
 }
 
-document.getElementById('tbody').innerHTML = renderRows(data);
 document.getElementById('live-count').textContent = data.filter(d=>d.status==='live').length;
 document.getElementById('up-count').textContent = data.filter(d=>d.status==='upcoming').length;
 document.getElementById('gulf-count').textContent = data.filter(d=>d.gulf>=4).length;
+document.getElementById('tbody').innerHTML = renderRows(data);
 </script>
+</body>
+</html>
